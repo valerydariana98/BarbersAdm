@@ -17,7 +17,7 @@
   --soft: rgba(215, 38, 61, .14);
   --soft-accent: rgba(42, 111, 219, .16);
   --ok: #3ccf8e;
-  --warn: #f5b942;
+  --warn: #ff6b7a;
   --radius: 12px;
   --radius-lg: 16px;
   --font-head: "Oswald", sans-serif;
@@ -42,7 +42,7 @@
   --soft: #fde6ec;
   --soft-accent: #e7f1e4;
   --ok: #7fb77e;
-  --warn: #e9b872;
+  --warn: #c9607b;
   --radius: 18px;
   --radius-lg: 26px;
   --font-head: "Fraunces", serif;
@@ -52,7 +52,7 @@
   --shadow: 0 10px 30px rgba(196, 135, 150, .18);
   --hero: radial-gradient(circle at 20% 20%, #fde6ec 0 30%, transparent 31%),
           radial-gradient(circle at 85% 30%, #e7f1e4 0 22%, transparent 23%),
-          radial-gradient(circle at 60% 90%, #fff1dc 0 25%, transparent 26%), #fbf5ee;
+          radial-gradient(circle at 60% 90%, #f6e4ea 0 25%, transparent 26%), #fbf5ee;
 }
 
 /* ================= BASE ================= */
@@ -156,7 +156,7 @@ h1, h2, h3, .head {
 [data-theme="salon"] .chip.primary { color: #b4566f; }
 .chip.accent { background: var(--soft-accent); color: var(--accent); }
 [data-theme="salon"] .chip.accent { color: var(--accent-ink); }
-.chip.warn { background: rgba(245,185,66,.16); color: var(--warn); }
+.chip.warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .section-title { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 10px; }
@@ -215,7 +215,7 @@ h1, h2, h3, .head {
 
 /* Servicios */
 .svc { display: flex; gap: 12px; align-items: flex-start; }
-.svc-icon { font-size: 1.5rem; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); flex-shrink: 0; }
+.svc-icon { color: var(--primary); width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); flex-shrink: 0; }
 .svc h3 { font-size: .98rem; font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-weight: 700; }
 .price { font-weight: 800; white-space: nowrap; }
 .check {
@@ -301,13 +301,13 @@ h1, h2, h3, .head {
 [data-theme="salon"] .bottom-nav { border-top: 0; box-shadow: 0 -6px 24px rgba(196,135,150,.15); }
 .bottom-nav a {
   flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-  font-size: .7rem; font-weight: 700; color: var(--muted); padding: 6px 0;
+  font-size: .66rem; font-weight: 700; color: var(--muted); padding: 6px 0; min-width: 0;
 }
 .bottom-nav svg { width: 22px; height: 22px; }
 .bottom-nav a.on { color: var(--primary); }
 [data-theme="salon"] .bottom-nav a.on { color: #c05f7a; }
 .bottom-nav a.on .nav-ico { background: var(--soft); }
-.nav-ico { padding: 4px 16px; border-radius: 999px; display: grid; place-items: center; }
+.nav-ico { padding: 4px 12px; border-radius: 999px; display: grid; place-items: center; }
 
 /* ================= CALENDARIO ================= */
 .cal-head, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
@@ -370,3 +370,14 @@ h1, h2, h3, .head {
 
 .login-wrap { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 .demo-badge { position: fixed; top: 10px; right: 10px; z-index: 99; font-size: .7rem; }
+
+.svc-icon svg { width: 22px; height: 22px; }
+[data-theme="salon"] .svc-icon { color: #b4566f; }
+.check svg { width: 14px; height: 14px; }
+.success svg { width: 34px; height: 34px; color: var(--accent); }
+[data-theme="salon"] .success svg { color: var(--accent-ink); }
+.pill.who { display: inline-flex; align-items: center; gap: 6px; }
+.pill.who .dot { width: 10px; height: 10px; border-radius: 50%; }
+.pill.who.on { background: var(--primary); color: var(--primary-ink); }
+.footer-space { height: 120px; }
+.gantt-row small { font-size: .7rem; }

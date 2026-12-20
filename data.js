@@ -5,9 +5,9 @@
    ----------------------------------------------------------
    Campos de un servicio:
      active   min de trabajo al inicio (la profesional está ocupada)
-     wait     min de espera / tiempo muerto (la profesional queda libre)
+     wait     min de espera / tiempo muerto: la profesional queda libre
+              y ahí se acomoda cualquier otro servicio
      after    min de trabajo al final
-     parallel true = se puede hacer al mismo tiempo que otros
      beds     cupo máximo simultáneo por recurso (camas, sillones)
      returnDays  días tras los que la clienta debería volver
    ========================================================== */
@@ -20,13 +20,13 @@ const DATA = {
     phone: "59170000000",
     mark: "EF",
     services: [
-      { id: "corte", name: "Corte clásico", cat: "Cabello", price: 40, active: 30, wait: 0, after: 0, icon: "✂️" },
-      { id: "fade", name: "Fade / degradado", cat: "Cabello", price: 50, active: 40, wait: 0, after: 0, icon: "💈" },
-      { id: "barba", name: "Perfilado de barba", cat: "Barba", price: 30, active: 20, wait: 0, after: 0, icon: "🧔" },
-      { id: "toalla", name: "Afeitado toalla caliente", cat: "Barba", price: 45, active: 30, wait: 0, after: 0, icon: "🔥" },
-      { id: "cejas", name: "Cejas con navaja", cat: "Extras", price: 15, active: 10, wait: 0, after: 0, icon: "🪒" },
-      { id: "tinte", name: "Tinte / cubrecanas", cat: "Color", price: 80, active: 20, wait: 30, after: 10, parallel: true, icon: "🎨" },
-      { id: "mascarilla", name: "Mascarilla negra", cat: "Extras", price: 25, active: 5, wait: 15, after: 5, parallel: true, icon: "🖤" },
+      { id: "corte", name: "Corte clásico", cat: "Cabello", price: 40, active: 30, wait: 0, after: 0 },
+      { id: "fade", name: "Fade / degradado", cat: "Cabello", price: 50, active: 40, wait: 0, after: 0 },
+      { id: "barba", name: "Perfilado de barba", cat: "Barba", price: 30, active: 20, wait: 0, after: 0 },
+      { id: "toalla", name: "Afeitado toalla caliente", cat: "Barba", price: 45, active: 30, wait: 0, after: 0 },
+      { id: "cejas", name: "Cejas con navaja", cat: "Extras", price: 15, active: 10, wait: 0, after: 0 },
+      { id: "tinte", name: "Tinte / cubrecanas", cat: "Color", price: 80, active: 20, wait: 30, after: 10 },
+      { id: "mascarilla", name: "Mascarilla negra", cat: "Extras", price: 25, active: 5, wait: 15, after: 5 },
     ],
     team: [
       { id: "e1", name: "Carlos Rojas", role: "Barbero senior", color: "#d7263d", skills: ["corte", "fade", "barba", "toalla", "tinte"] },
@@ -48,19 +48,19 @@ const DATA = {
     phone: "59170000001",
     mark: "RP",
     services: [
-      { id: "corte", name: "Corte de dama", cat: "Cabello", price: 60, active: 45, wait: 0, after: 0, parallel: true, icon: "✂️" },
-      { id: "pedi", name: "Pedicure spa", cat: "Uñas", price: 70, active: 60, wait: 0, after: 0, parallel: true, beds: 2, icon: "🦶" },
-      { id: "mani", name: "Manicure semipermanente", cat: "Uñas", price: 80, active: 50, wait: 0, after: 0, icon: "💅" },
-      { id: "acril", name: "Uñas acrílicas", cat: "Uñas", price: 150, active: 90, wait: 0, after: 0, returnDays: 30, icon: "💎" },
-      { id: "lifting", name: "Lifting de cejas", cat: "Cejas y pestañas", price: 120, active: 15, wait: 180, after: 15, parallel: true, icon: "✨" },
-      { id: "pestanas", name: "Extensión de pestañas", cat: "Cejas y pestañas", price: 180, active: 120, wait: 0, after: 0, beds: 2, returnDays: 21, icon: "👁️" },
-      { id: "tinte", name: "Tinte completo", cat: "Cabello", price: 200, active: 30, wait: 40, after: 20, parallel: true, icon: "🎨" },
-      { id: "facial", name: "Limpieza facial", cat: "Spa", price: 110, active: 60, wait: 0, after: 0, beds: 2, icon: "🌿" },
+      { id: "corte", name: "Corte de dama", cat: "Cabello", price: 60, active: 45, wait: 0, after: 0 },
+      { id: "pedi", name: "Pedicure spa", cat: "Uñas", price: 70, active: 5, wait: 15, after: 40, beds: 2 },
+      { id: "mani", name: "Manicure semipermanente", cat: "Uñas", price: 80, active: 50, wait: 0, after: 0 },
+      { id: "acril", name: "Uñas acrílicas", cat: "Uñas", price: 150, active: 90, wait: 0, after: 0, returnDays: 30 },
+      { id: "lifting", name: "Lifting de cejas", cat: "Cejas y pestañas", price: 120, active: 15, wait: 180, after: 15 },
+      { id: "pestanas", name: "Extensión de pestañas", cat: "Cejas y pestañas", price: 180, active: 120, wait: 0, after: 0, beds: 2, returnDays: 21 },
+      { id: "tinte", name: "Tinte completo", cat: "Cabello", price: 200, active: 30, wait: 40, after: 20 },
+      { id: "facial", name: "Limpieza facial", cat: "Spa", price: 110, active: 60, wait: 0, after: 0, beds: 2 },
     ],
     team: [
       { id: "e1", name: "Ana Fernández", role: "Estilista", color: "#f2a7bb", skills: ["corte", "tinte", "lifting", "facial"] },
       { id: "e2", name: "Lucía Torrez", role: "Manicurista", color: "#a8c8a6", skills: ["pedi", "mani", "acril"] },
-      { id: "e3", name: "Valeria Soto", role: "Lashista", color: "#f6d6a8", skills: ["lifting", "pestanas", "mani", "facial"] },
+      { id: "e3", name: "Valeria Soto", role: "Lashista", color: "#e8c4d8", skills: ["lifting", "pestanas", "mani", "facial"] },
       { id: "e4", name: "Camila Ríos", role: "Estilista y uñas", color: "#c9b6e4", skills: ["corte", "pedi", "mani", "tinte"] },
     ],
     clients: ["María L.", "Sofía R.", "Daniela P.", "Paola M.", "Carla V.", "Andrea S.", "Gabriela T."],
